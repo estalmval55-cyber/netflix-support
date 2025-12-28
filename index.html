@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Netflix Support · Limited Access</title>
+</head>
+
+<body style="margin:0;background:black;color:white;font-family:Arial;text-align:center">
+
+<!-- INTRO -->
+<div id="intro" style="padding:40px">
+  <h1 style="color:#e50914">NETFLIX SUPPORT</h1>
+  <h3>Limited Internal Access</h3>
+  <p>
+    You are attempting to access the <strong>FULL UNRELEASED VERSION</strong><br>
+    of <strong>Stranger Things</strong>.
+  </p>
+  <p>
+    This cut contains <strong>removed scenes and extended runtime</strong><br>
+    not available on the public platform.
+  </p>
+  <p style="color:#e50914">
+    ⚠️ Session monitored · Do not leave this page
+  </p>
+  <button onclick="start()">Verify access</button>
+</div>
+
+<!-- QUESTION 1 -->
+<div id="q1" style="display:none;padding:40px">
+  <p>1️⃣ Name of the girl with telekinetic powers</p>
+  <input id="a1"><br><br>
+  <button onclick="check1()">Continue</button>
+</div>
+
+<!-- QUESTION 2 -->
+<div id="q2" style="display:none;padding:40px">
+  <p>2️⃣ Town where Stranger Things takes place</p>
+  <input id="a2"><br><br>
+  <button onclick="check2()">Continue</button>
+</div>
+
+<!-- QUESTION 3 -->
+<div id="q3" style="display:none;padding:40px">
+  <p>3️⃣ Name of the dark parallel world</p>
+  <input id="a3"><br><br>
+  <button onclick="check3()">Continue</button>
+</div>
+
+<!-- QUESTION 4 -->
+<div id="q4" style="display:none;padding:40px">
+  <p>4️⃣ Sheriff’s last name</p>
+  <input id="a4"><br><br>
+  <button onclick="check4()">Continue</button>
+</div>
+
+<!-- QUESTION 5 -->
+<div id="q5" style="display:none;padding:40px">
+  <p>5️⃣ Calculate the exact IQ of Dustin Henderson</p>
+  <input id="a5"><br><br>
+  <button onclick="block()">Submit</button>
+</div>
+
+<!-- BLOCKED -->
+<div id="blocked" style="display:none;background:#b20710;height:100vh;padding:60px">
+  <h1>ACCESS DENIED</h1>
+  <p>Your cognitive profile does not meet the requirements</p>
+  <p>to view the <strong>full unreleased version</strong>.</p>
+  <button onclick="mail()">Request manual review</button>
+</div>
+
+<!-- EMAIL -->
+<div id="email" style="display:none;padding:40px">
+  <h2>Netflix Internal Review</h2>
+  <p style="color:#e50914"><strong>ONLY ONE OPPORTUNITY</strong></p>
+  <textarea rows="5" cols="40"
+    placeholder="Explain why you should be allowed to watch the full version"></textarea>
+  <br><br>
+  <button onclick="final()">Send request</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" style="display:none;padding:60px">
+  <h1>😈 INOCENT 😈</h1>
+  <p>No unreleased version.</p>
+  <p>No extra hours.</p>
+  <p>You fell for it completely 😂</p>
+</div>
+
+<script>
+function norm(x){ return x.value.toLowerCase().trim(); }
+
+function start(){
+  intro.style.display="none";
+  q1.style.display="block";
+}
+
+function check1(){
+  if(norm(a1)=="eleven"){ q1.style.display="none"; q2.style.display="block"; }
+  else alert("Incorrect answer");
+}
+
+function check2(){
+  if(norm(a2)=="hawkins"){ q2.style.display="none"; q3.style.display="block"; }
+  else alert("Incorrect answer");
+}
+
+function check3(){
+  if(norm(a3)=="upside down"){ q3.style.display="none"; q4.style.display="block"; }
+  else alert("Incorrect answer");
+}
+
+function check4(){
+  if(norm(a4)=="hopper"){ q4.style.display="none"; q5.style.display="block"; }
+  else alert("Incorrect answer");
+}
+
+function block(){
+  q5.style.display="none";
+  blocked.style.display="block";
+}
+
+function mail(){
+  blocked.style.display="none";
+  email.style.display="block";
+}
+
+function final(){
+  email.style.display="none";
+  finalDiv.style.display="block";
+}
+
+const finalDiv = document.getElementById("final");
+</script>
+
+</body>
+</html>
